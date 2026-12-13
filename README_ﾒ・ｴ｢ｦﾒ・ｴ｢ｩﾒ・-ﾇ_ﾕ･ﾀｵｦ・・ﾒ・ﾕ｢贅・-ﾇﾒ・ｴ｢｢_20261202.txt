@@ -1,0 +1,22 @@
+2026-12-02 NEWS / GAME 이미지 · 히어로 통일 수정
+
+[이번 수정]
+1. NEWS 상단 히어로: public/assets/news-hero-blue-bird.png
+   - 파란 새가 봉투를 들고 날아오는 기존 NEWS 대표 이미지를 사용합니다.
+2. NEWS 첫 번째 기사 이미지: public/assets/news-detail-duyeonang.png
+   - 편지를 받는 두여낭이 나오는 이미지로 교체했습니다.
+   - HOME의 소식 대표 이미지는 종전 public/assets/news-blue-bird.webp 그대로 유지됩니다.
+3. GAME 상단 히어로: public/assets/game-hero-gates.png
+   - 닫힌 문을 사이에 둔 유몽매와 두여낭의 이미지로 교체했습니다.
+4. NEWS / GAME / MEDIA / ABOUT US / CONTACT의 히어로 크기(높이)와 HOME 높이를 동일하게 설정했습니다.
+   - src/App.tsx: site-hero의 공통 클래스 min-h-[850px] h-dvh max-h-[1200px]
+
+[나중에 사진 교체하는 법]
+public/assets 폴더의 위 파일을 같은 파일명으로 바꾸면 해당 페이지만 바뀝니다.
+NEWS 상세 기사 사진 설정은 src/news-data.ts 첫 번째 항목의 detailImage에서 변경할 수 있습니다.
+NEWS 상세 기사 이미지를 바꿔도 HOME 소식 대표 이미지는 변경되지 않습니다.
+
+[실행]
+압축을 완전히 풀고 프로젝트 폴더 안에서 `npm install` (첫 회만) → `npm run dev`를 실행합니다.
+나타난 localhost 주소에 접속하거나 기존의 실행_Windows.bat를 사용할 수 있습니다.
+압축 파일 내부에서 index.html을 바로 실행하면 Vite/React 스타일이 표시되지 않을 수 있습니다.

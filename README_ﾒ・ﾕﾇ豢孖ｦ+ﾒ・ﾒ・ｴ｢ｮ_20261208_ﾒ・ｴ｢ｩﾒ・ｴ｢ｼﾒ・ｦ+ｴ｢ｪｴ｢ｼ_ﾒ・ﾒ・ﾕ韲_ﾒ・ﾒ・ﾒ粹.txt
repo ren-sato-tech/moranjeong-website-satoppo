@@ -1,0 +1,21 @@
+모란정 홈페이지 수정 12 (수정 11 기반)
+
+1) HOME 스크롤 세계 비교 하단의 "夢 · THE BLOOMING DREAM / 現 · THE FADED REALITY"와 설명 문구 삭제. 세계 이름은 유지.
+2) HOME 하단 NEWS/GAME/MEDIA/ABOUT US/CONTACT 5개의 영문명과 화살표를 같은 높이에 고정.
+3) MEDIA 티저 영상 아래에 있는 중복 소개문 및 "MEDIA 페이지에서 더 보기" 링크 제거. 제목은 유지.
+4) HOME 제1장 안내 문구 "GAME 페이지에서 체험할 수 있습니다."로 수정.
+5) GAME 체험판 타이틀: "제1장 체험판 — 정원의 문 · 꽃과 석등".
+6) GAME 페이지에서 불필요한 Gameplay(협동 퍼즐 설명 3열 카드) 섹션 제거. GAME의 체험판 섹션 번호는 04로 변경.
+7) GAME 유몽매 / 두여낭 소개의 PLAYER 01/02 영문 표기 삭제, 제목 및 본문 자연스럽게 위로 이동.
+8) GAME 두 세계 비교: 기존 18초 단순 디졸브 대신 12초 주기의 왼쪽→오른쪽 꽃피는 마스킹과 광선 연출. 조작은 필요 없고 자동 반복. 동작 줄이기 설정에서는 정적 꿈 정원 표시.
+9) GAME의 "꽃이 핀 꿈과 색을 잃은 현실이 천천히 교차합니다." 삭제.
+10) MEDIA 인트로: "하나의 티저 영상과 그림으로 만나는 《모란정: 두 개의 꿈》."
+11) HOME 05 꿈과 현실의 경계: 업로드한 현실 영상, 꿈 영상의 움직임을 1.30배로 조정하고 1.1초 교차 디졸브한 무음 약 14.3초 자동 반복 영상으로 변경. 재생 제어 버튼 유지; "무음 재생 중" 등 상태 문구 삭제. 원본 영상 2개는 public/assets/videos/에 보존.
+
+영상 파일:
+ - public/assets/videos/home-world-reality-original.mp4 (원본: gemini_generated_video_9efc0edc.mp4)
+ - public/assets/videos/home-world-dream-original.mp4 (원본: gemini_generated_video_8414c6a8.mp4)
+ - public/assets/videos/home-dream-reality-cinematic.mp4 (홈페이지 실제 사용 파일)
+ - public/assets/videos/home-dream-reality-poster.jpg (동영상이 재생되기 전 썸네일)
+
+나머지 뉴스, 게임 체험판 파일, 메뉴, 공유, 챗봇 및 다른 기능은 그대로 유지.

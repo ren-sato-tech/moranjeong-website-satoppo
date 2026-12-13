@@ -1,0 +1,21 @@
+《모란정: 두 개의 꿈》 — 캐릭터 배경 확장 및 STORY 사진 적용
+
+1. HOME 卷一 STORY에 툇마루에서 두여낭과 유몽매가 대화하는 새 사진을 적용했습니다.
+   public/assets/story-dream.jpg (STORY 전용)
+   기존 public/assets/f0bf1.png 는 그대로 유지: 卷二 TWO WORLDS 및 GAME의 꿈 정원 사진 변경 없음.
+
+2. HOME / GAME의 卷三 CHARACTERS에 베이지색 고전풍의 넓은 배경을 적용했습니다.
+   public/assets/character-dream-wide.jpg (두여낭)
+   public/assets/character-reality-wide.jpg (유몽매)
+   원본 캐릭터 사진(87131.png, 930cc.png)의 얼굴·의상은 그대로 이용해 배경을 이어 붙였으며,
+   기존 인물 선택 버튼과 화면에 크게 표시되는 夢·現 글자는 유지했습니다.
+
+3. 코드 수정 사항
+   src/App.tsx — STORY 전용 이미지 경로, CHARACTERS 교체 시 배경 전환
+   src/index.css — 넓은 캐릭터 배경 및 반응형 레이아웃 스타일
+
+실행 방법: ZIP 압축을 완전히 풀고, 기존과 동일하게 `실행_Windows.bat`
+또는 VS Code에서 npm install → npm run dev 로 실행하세요.
+수정 전 파일은 꼭 백업해 주세요.
+
+참고: 압축본에는 개발용 React/Vite 소스가 포함되어 있습니다. node_modules는 포함하지 않았습니다.

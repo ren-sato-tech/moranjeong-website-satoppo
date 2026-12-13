@@ -1,0 +1,18 @@
+모란정 홈페이지 히어로 교체 및 문구 정리 (2026-12-07)
+
+수정 파일: src/App.tsx
+추가 이미지: public/assets/hero-media-shattered-memories.webp
+           public/assets/hero-about-bird-garden.webp
+           public/assets/hero-contact-writing-letter.webp
+
+- MEDIA: 깨진 유리 속 봄날의 기억
+- ABOUT US: 꽃나무 아래의 두 연인과 새
+- CONTACT: 편지를 쓰는 유몽매
+- HOME: 표시된 장식 문구 4개 삭제 (세로 한문, 소개 문장, 빨간 한문 표지, 아래 영문)
+- NEWS, GAME, MEDIA, ABOUT US, CONTACT: 대형 페이지명 위의 작은 영문/한문 라벨 제거
+- 모든 페이지: 헤더 로고 옆 THE PEONY / PAVILION 영문 제거, 牡丹亭은 유지
+- 모든 페이지: 헤더 오른쪽 버튼을 '게임 다운로드'로 변경
+
+참고: 버튼의 기존 동작(출시 안내 팝업)은 그대로입니다.
+실제 게임 설치 파일을 다운로드시키는 기능을 추가한 것은 아닙니다.
+HOME/NEWS/GAME의 히어로 이미지, 내비게이션, 하위 콘텐츠, 제1장 브라우저 데모는 유지했습니다.
