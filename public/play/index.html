@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>모란정: 두 개의 꿈 — 제1장 체험판</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="./build/index-gzJfMapV.js"></script>
+    <link rel="stylesheet" crossorigin href="./build/index-7rtXKMOk.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas"></canvas>
+
+      <!-- 플레이 중 화면 표시(HUD) -->
+      <div id="hud" class="hidden">
+        <div id="objective">
+          <span class="objective-label">목표</span>
+          <span id="objective-text"></span>
+        </div>
+        <div id="world-indicator">
+          <kbd>Q</kbd> 세계 전환 <span class="sep">·</span> 현재: <span id="world-name">유몽매의 현실</span>
+          <span id="world-role" class="world-role hidden"></span>
+        </div>
+        <!-- 문양 조각 인벤토리 (석비 퍼즐) -->
+        <div id="glyph-inventory" class="hidden">
+          <div class="inv-head"><span class="inv-label">문양 조각</span><span class="inv-count">0 / 3</span></div>
+          <div class="inv-slots">
+            <div class="inv-slot"></div>
+            <div class="inv-slot"></div>
+            <div class="inv-slot"></div>
+          </div>
+        </div>
+        <div id="crosshair"></div>
+        <div id="interact-prompt" class="hidden"><kbd>E</kbd> <span id="interact-text"></span></div>
+        <div id="toast"></div>
+        <div id="chapter-card">
+          <div class="chapter-num">제1장</div>
+          <div class="chapter-title">정원의 문 — 꽃과 석등</div>
+        </div>
+      </div>
+
+      <!-- 대사창 (왼쪽 칸 = 말하는 주인공의 초상화: 두여낭 / 유몽매) -->
+      <div id="dialogue" class="hidden">
+        <div id="dialogue-portrait" class="dialogue-portrait"><span>초상화</span></div>
+        <div class="dialogue-body">
+          <div id="dialogue-name" class="dialogue-name"></div>
+          <div id="dialogue-text" class="dialogue-text"></div>
+          <div class="dialogue-hint">E · Space · 클릭 ▸ 다음</div>
+        </div>
+      </div>
+
+      <!-- 오래된 책 -->
+      <div id="book" class="overlay hidden">
+        <div class="book-wrap">
+          <div id="book-page-1" class="book-page">
+            <img id="book-image" alt="오래된 책 — 정원의 석등" />
+          </div>
+          <div id="book-page-2" class="book-page hidden">
+            <div class="book-paper">
+              <div class="book-vtitle">꽃의 자리</div>
+              <div class="book-poem">
+                <p>모란은 제 이름의 <b>정자</b>를 그리워하고,</p>
+                <p>연꽃은 제가 태어난 <b>물</b>을 내려다보며,</p>
+                <p>꽃잎은 바람을 따라 <b>닫힌 문</b>으로 날아간다.</p>
+                <div class="book-divider">◆</div>
+                <p class="book-note">꽃의 문양은 저마다 바라볼 곳이 있으니,<br />그곳을 비추어야 빛이 머문다.</p>
+              </div>
+            </div>
+          </div>
+          <div class="book-controls">
+            <button id="book-prev" class="btn ghost">◀ 앞 장</button>
+            <span id="book-pagenum">1 / 2</span>
+            <button id="book-next" class="btn ghost">뒷장 ▶</button>
+            <button id="book-close" class="btn">책 덮기</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 문양 석비 (2026-12-12: 기존 꽃 문양 장치 화면 → 문양 조각을 끼우는 석비 화면) -->
+      <div id="device" class="overlay hidden">
+        <div class="device-panel">
+          <h2>문양 석비</h2>
+          <p id="device-desc" class="device-desc"></p>
+          <div class="device-stele">
+            <div class="device-slots">
+              <div class="device-slot" data-slot="0"><span>일</span></div>
+              <div class="device-slot" data-slot="1"><span>이</span></div>
+              <div class="device-slot" data-slot="2"><span>삼</span></div>
+            </div>
+          </div>
+          <div class="device-inv-label">가지고 있는 문양 조각</div>
+          <div id="device-buttons" class="device-buttons"></div>
+          <p id="device-note" class="device-note hidden"></p>
+          <div class="device-controls">
+            <button id="device-reset" class="btn ghost">다시 끼우기</button>
+            <button id="device-close" class="btn ghost">닫기 (Esc)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 시작 화면 -->
+      <div id="start-screen" class="overlay">
+        <div class="start-panel">
+          <div class="start-sub">牡丹亭 · 두 개의 꿈</div>
+          <h1>모란정</h1>
+          <div class="start-chapter">제1장 체험판 — 정원의 문 · 꽃과 석등</div>
+          <ul class="controls">
+            <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 이동 <span class="muted">(Shift 달리기)</span></li>
+            <li><kbd>마우스</kbd> 시점 회전</li>
+            <li><kbd>E</kbd> 물건 조사하기</li>
+            <li><kbd>Q</kbd> 세계 전환 (유몽매의 현실 ⇄ 두여낭의 꿈)</li>
+            <li><kbd>Esc</kbd> 옵션 메뉴 열기 · 마우스 잠금 해제</li>
+            <li><kbd>F9</kbd> 장면 건너뛰기</li>
+          </ul>
+          <p id="start-hero" class="start-hero hidden"></p>
+          <div class="start-buttons">
+            <button id="start-button" class="btn primary" disabled>불러오는 중…</button>
+            <button id="start-new" class="btn ghost hidden">새로운 인연으로 시작</button>
+          </div>
+          <p class="start-tip">화면을 클릭하면 마우스가 게임에 고정됩니다.</p>
+        </div>
+      </div>
+
+      <!-- 인연(주인공) 선택 화면 -->
+      <div id="select-screen" class="overlay hidden">
+        <div class="select-wrap">
+          <div class="select-head">
+            <div class="start-sub">牡丹亭 · 두 개의 꿈</div>
+            <h2 class="select-title">누구의 세계에서 시작하시겠습니까?</h2>
+            <p class="select-desc">한 사람을 선택하면, 이번 이야기는 그 인물의 시점으로 체험할 수 있습니다.</p>
+          </div>
+          <div class="select-cards">
+            <div class="hero-card" data-hero="duyeonang" role="button" tabindex="0">
+              <div class="hero-frame"><img class="hero-img" alt="" /><div class="hero-tint"></div></div>
+              <div class="hero-info">
+                <div class="hero-name"></div>
+                <div class="hero-world"></div>
+                <p class="hero-blurb"></p>
+                <span class="btn primary hero-start"></span>
+              </div>
+            </div>
+            <div class="hero-card" data-hero="yumongmae" role="button" tabindex="0">
+              <div class="hero-frame"><img class="hero-img" alt="" /><div class="hero-tint"></div></div>
+              <div class="hero-info">
+                <div class="hero-name"></div>
+                <div class="hero-world"></div>
+                <p class="hero-blurb"></p>
+                <span class="btn primary hero-start"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 확인 창 (인연 확정 · 처음부터 다시) -->
+      <div id="confirm-modal" class="overlay hidden">
+        <div class="confirm-panel">
+          <div id="confirm-portrait" class="confirm-portrait hidden"></div>
+          <div class="confirm-body">
+            <div id="confirm-who" class="confirm-who hidden"></div>
+            <h3 id="confirm-title" class="confirm-title"></h3>
+            <p id="confirm-text" class="confirm-text"></p>
+            <p id="confirm-note" class="confirm-note hidden"></p>
+            <div class="confirm-buttons">
+              <button id="confirm-ok" class="btn primary" type="button"></button>
+              <button id="confirm-cancel" class="btn ghost" type="button"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 장면 건너뛰기 (F9) -->
+      <div id="skip-menu" class="overlay hidden">
+        <div class="skip-panel">
+          <h2>장면 건너뛰기</h2>
+          <p class="skip-desc">퍼즐을 건너뛰고 다음 이야기를 감상할 수 있습니다.</p>
+          <div class="skip-current">현재 진행 단계 · <span id="skip-current"></span></div>
+          <ol id="skip-list" class="skip-list"></ol>
+          <div class="skip-controls">
+            <button id="skip-close" class="btn ghost" type="button">닫기 (F9)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 일시정지 -->
+      <div id="pause-screen" class="overlay hidden">
+        <div class="pause-panel">
+          <h2>잠시 멈춤</h2>
+          <p>화면을 클릭하면 탐험을 계속합니다.</p>
+          <p class="muted">WASD 이동 · 마우스 시점 · E 조사 · Q 세계 전환</p>
+          <div class="pause-sections">
+            <!-- 조작 방법 (실제 키 설정 그대로) -->
+            <section class="pause-section">
+              <h3>조작 방법</h3>
+              <ul class="pause-keys">
+                <li><span class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span>캐릭터 이동</span></li>
+                <li><span class="keys"><kbd>Shift</kbd></span><span>달리기 (이동 중 누르고 있기)</span></li>
+                <li><span class="keys"><kbd>마우스</kbd></span><span>시점 회전</span></li>
+                <li><span class="keys"><kbd>E</kbd></span><span>물건·오브젝트 조사하기</span></li>
+                <li><span class="keys"><kbd>E</kbd><kbd>Space</kbd></span><span>대사 넘기기 (클릭도 가능)</span></li>
+                <li><span class="keys"><kbd>Q</kbd></span><span>두 세계 전환 (두여낭의 꿈 ⇄ 유몽매의 현실)</span></li>
+                <li><span class="keys"><kbd>F9</kbd></span><span>장면 건너뛰기 메뉴 · 원하는 이벤트 장소로 이동</span></li>
+                <li><span class="keys"><kbd>Esc</kbd></span><span>마우스 잠금 해제 · 이 메뉴 열기 (화면 클릭 시 계속)</span></li>
+              </ul>
+            </section>
+            <!-- 배경 음악 설정 (클릭해도 게임으로 돌아가지 않음) -->
+            <section id="music-settings" class="pause-section music-settings">
+              <h3>배경 음악</h3>
+              <div class="music-row">
+                <span class="music-label">음악</span>
+                <button id="music-toggle" class="btn music-toggle" type="button" aria-pressed="true">켜짐</button>
+              </div>
+              <div class="music-row">
+                <label class="music-label" for="music-volume">음량</label>
+                <input id="music-volume" class="music-volume" type="range" min="0" max="100" step="1" value="70" />
+                <span id="music-volume-value" class="music-volume-value">70%</span>
+              </div>
+              <p class="music-note muted">세계를 바꾸면 그 세계의 음악으로 자연스럽게 바뀝니다.</p>
+            </section>
+          </div>
+          <button id="pause-newgame" class="btn ghost pause-newgame" type="button">처음부터 · 인연 다시 고르기</button>
+        </div>
+      </div>
+
+      <!-- 체험판 종료 -->
+      <div id="ending-screen" class="overlay hidden">
+        <div class="ending-panel">
+          <div class="ending-sub">제1장 · 정원의 문 — 꽃과 석등</div>
+          <h2>체험판을 플레이해 주셔서 감사합니다</h2>
+          <p>두 세계의 문이 열렸습니다.<br />유몽매와 두여낭의 이야기는 <b>정식판</b>에서 이어집니다.</p>
+          <div class="ending-buttons">
+            <a id="ending-store" class="btn primary" href="../game.html">정식판 안내 보기</a>
+            <button id="ending-restart" class="btn ghost">처음부터 다시</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="flash"></div>
+      <div id="fade"></div>
+      <div id="scene-fade"></div>
+
+      <!-- 눈을 뜨는 시작 연출 (위·아래 눈꺼풀) -->
+      <div id="eyelids" class="hidden">
+        <div class="eye-blur"></div>
+        <div class="lid top"></div>
+        <div class="lid bottom"></div>
+      </div>
+    </div>
+  </body>
+</html>
